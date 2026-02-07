@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anarkh Interiors | Architecture</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #000; --text: #fff; --grey: #1a1a1a; --accent: #888; }
+        * { margin: 0; padding: 0; box-sizing: border-box;}
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        a { cursor: pointer; }
+
+        /* Custom Cursor */
+        
+
+        /* Navigasyon */
+        nav { 
+            position: fixed; top: 0; width: 100%; padding: 40px 60px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            z-index: 500; mix-blend-mode: difference;
+        }
+        .logo { font-weight: 800; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; z-index: 501; position: relative; }
+        
+        /* Desktop Menu */
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.8; transition: 0.3s; cursor: pointer; }
+        .nav-links a:hover { opacity: 1; text-decoration: underline; }
+
+        /* Hamburger Menu Button (Mobile Only) */
+        .hamburger { display: none; cursor: pointer; z-index: 501; width: 30px; height: 20px; position: relative; }
+        .hamburger span { display: block; width: 100%; height: 2px; background: #fff; position: absolute; transition: 0.4s; }
+        .hamburger span:first-child { top: 0; }
+        .hamburger span:last-child { bottom: 0; }
+        
+        /* Hamburger Active State */
+        .hamburger.active span:first-child { transform: rotate(45deg); top: 9px; }
+        .hamburger.active span:last-child { transform: rotate(-45deg); bottom: 9px; }
+
+        /* Mobile Fullscreen Menu */
+        .mobile-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #0a0a0a; z-index: 400;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: 0.5s ease;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a {
+            font-size: 8vw; color: #fff; text-decoration: none; text-transform: uppercase;
+            font-weight: 800; letter-spacing: -2px; margin: 10px 0;
+            transform: translateY(50px); opacity: 0; transition: 0.5s;
+        }
+        .mobile-overlay.active a { transform: translateY(0); opacity: 1; }
+        
+        /* Gecikmeli giriş efekti */
+        .mobile-overlay.active a:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-overlay.active a:nth-child(2) { transition-delay: 0.2s; }
+        .mobile-overlay.active a:nth-child(3) { transition-delay: 0.3s; }
+        .mobile-overlay.active a:nth-child(4) { transition-delay: 0.4s; }
+
+
+        /* HERO SECTION */
+        section { min-height: 100vh; position: relative; padding: 100px 60px; display: flex; flex-direction: column; justify-content: center; }
+        .hero-container { text-align: center; position: relative; z-index: 10; margin-bottom: 100px; }
+        
+        .hero-title { 
+            font-size: 15vw; 
+            line-height: 0.75; 
+            text-transform: uppercase; 
+            letter-spacing: -0.04em; 
+            margin: 0; 
+            color: #fff; 
+            position: relative;
+        }
+
+        .anarkh-text { z-index: 2; position: relative; }
+        .interiors-text { 
+            z-index: 1; 
+            margin-top: -5vw; 
+            position: relative;
+            opacity: 0.9;
+        }
+
+        .sub-hero { text-align: center; font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: var(--accent); margin-top: 50px; }
+
+        /* PROJECTS GRID */
+        .projects-section { padding-top: 0; }
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; width: 100%; }
+        .project-card { 
+            position: relative; height: 75vh; width: 100%; background: #111; overflow: hidden; 
+            transition: transform 0.5s ease;
+        }
+        .project-card img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            opacity: 0.6; transition: 1s cubic-bezier(0.165, 0.84, 0.44, 1); 
+            filter: grayscale(100%);
+        }
+        .project-card:hover img { opacity: 1; transform: scale(1.1); filter: grayscale(0%); }
+        .project-info { 
+            position: absolute; bottom: 30px; left: 30px; 
+            color: #fff; z-index: 2; mix-blend-mode: difference;
+        }
+        .p-name { font-size: 24px; text-transform: uppercase; font-weight: 300; letter-spacing: -1px; }
+        .p-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: block; }
+
+        /* MARQUEE */
+        .marquee-container { background: #fff; color: #000; padding: 80px 0; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
+        .marquee-text { 
+            font-size: 9vw; font-weight: 800; text-transform: uppercase; letter-spacing: -4px; 
+            display: inline-block; animation: marquee 25s linear infinite; line-height: 1;
+        }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* LET'S TALK */
+        .white-section { background: #f5f5f5; color: #000; text-align: center; padding: 150px 60px; display: flex; flex-direction: column; align-items: center; }
+        .white-section h3 { font-size: 10vw; text-transform: uppercase; letter-spacing: -6px; line-height: 0.9; margin-bottom: 20px; }
+        .contact-btn { font-size: 18px; color: #000; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; border-bottom: 2px solid #000; padding-bottom: 5px; margin-top: 30px; font-weight: 600; cursor: pointer; }
+
+        /* FOOTER */
+        footer { 
+            background: #080808; color: #fff; padding: 100px 60px 40px; 
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; border-top: 1px solid #222; 
+        }
+        .f-col h4 { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; }
+        .f-col a, .f-col p { display: block; color: #ccc; font-size: 14px; text-decoration: none; margin-bottom: 12px; line-height: 1.5; transition: 0.3s; cursor: pointer; }
+        .f-col a:hover { color: #fff; }
+        .f-bottom { grid-column: 1/-1; border-top: 1px solid #222; margin-top: 60px; padding-top: 30px; display: flex; justify-content: space-between; font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* --- MOBILE RESPONSIVE (Seksi Kısım) --- */
+        @media (max-width: 768px) {
+            nav { padding: 30px; }
+            .nav-links { display: none; } /* Masaüstü menüyü gizle */
+            .hamburger { display: block; } /* Mobilde ikonu göster */
+            
+            /* Yazı boyutları ve yerleşimler */
+            .hero-title { font-size: 19vw; }
+            .interiors-text { margin-top: -3vw; } /* Mobilde daha az overlap */
+            
+            section { padding: 80px 20px; }
+            
+            .project-grid { grid-template-columns: 1fr; gap: 40px; }
+            .project-card { height: 50vh; margin-top: 0 !important; } /* Asimetriyi mobilde kaldır */
+            
+            .white-section { padding: 100px 20px; }
+            .white-section h3 { font-size: 15vw; }
+            
+            footer { grid-template-columns: 1fr; gap: 40px; text-align: left; }
+            .f-bottom { flex-direction: column; gap: 10px; align-items: flex-start; }
+
+            /* Mobilde custom cursor kafa karıştırır, kapatalım */
+            #cursor, #cursor-follower { display: none; }
+            * { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <div class="mobile-overlay" id="mobileMenu">
+        <a href="projects.html" onclick="toggleMenu()">Projects</a>
+        <a href="products.html" onclick="toggleMenu()">Products</a>
+        <a href="#about" onclick="toggleMenu()">Studio</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <nav>
+        <div onclick="window.location.href='index.html'" style="cursor: pointer;" class="logo">Anarkh Interiors</div></a>
+        
+        <div class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="products.html">Products</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div data-scroll-container>
+        
+        <section data-scroll-section>
+            <div class="hero-container">
+                <h1 class="hero-title anarkh-text" data-scroll data-scroll-speed="2">ANARKH</h1>
+                <h1 class="hero-title interiors-text" data-scroll data-scroll-speed="-2">INTERIORS</h1>
+                <p class="sub-hero" data-scroll data-scroll-speed="1">Spatial Silence & Void</p>
+            </div>
+        </section>
+
+        <section class="projects-section" id="projects" data-scroll-section>
+            <div style="margin-bottom: 60px; text-align: center;">
+                <span style="font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: #888;">Selected Works 2024—26</span>
+            </div>
+            <div class="project-grid">
+                <div class="project-card" data-scroll data-scroll-speed="1">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2700&auto=format&fit=crop" alt="Villa">
+                    <div class="project-info">
+                        <span class="p-cat">Residential</span>
+                        <div class="p-name">Stone House</div>
+                    </div>
+                </div>
+                <div class="project-card" data-scroll data-scroll-speed="2" style="margin-top: 100px;">
+                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2700&auto=format&fit=crop" alt="Loft">
+                    <div class="project-info">
+                        <span class="p-cat">Interior</span>
+                        <div class="p-name">Dark Loft</div>
+                    </div>
+                </div>
+                <div class="project-card" data-scroll data-scroll-speed="1">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2700&auto=format&fit=crop" alt="Office">
+                    <div class="project-info">
+                        <span class="p-cat">Commercial</span>
+                        <div class="p-name">Anarkh HQ</div>
+                    </div>
+                </div>
+                <div class="project-card" data-scroll data-scroll-speed="2" style="margin-top: 100px;">
+                    <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?q=80&w=2700&auto=format&fit=crop" alt="Hotel">
+                    <div class="project-info">
+                        <span class="p-cat">Hospitality</span>
+                        <div class="p-name">The Silence Hotel</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee-container" data-scroll-section>
+            <div class="marquee-text">
+                ANARKH INTERIORS — DESIGN FOR SILENCE — ESTHETIC & VOID — ANARKH INTERIORS — DESIGN FOR SILENCE — ESTHETIC & VOID — 
+            </div>
+        </div>
+
+        <section class="white-section" id="contact" data-scroll-section>
+            <div data-scroll data-scroll-speed="1">
+                <span style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; display: block;">Start a Project</span>
+                <h3>Let's Talk</h3>
+                <p style="max-width: 500px; margin: 0 auto; line-height: 1.6; opacity: 0.7;">
+                    Sıradan olana meydan okuyun. Anarkh ile mekanınızın potansiyelini keşfedin.
+                </p>
+                <a href="mailto:info@anarkh.com" class="contact-btn">info@anarkh.com</a>
+            </div>
+        </section>
+
+        <footer data-scroll-section>
+            <div class="f-col">
+                <div class="logo" style="margin-bottom: 20px;">Anarkh</div>
+                <p style="opacity: 0.6;">Minimalizmin en keskin hali.</p>
+            </div>
+            <div class="f-col">
+                <h4>Sitemap</h4>
+                <a href="#projects">Projeler</a>
+                <a href="#products">Ürünler</a>
+                <a href="#about">Stüdyo</a>
+            </div>
+            <div class="f-col">
+                <h4>Location</h4>
+                <p>Istanbul, TR<br>Bebek, No: 42</p>
+                <p>London, UK<br>Soho, Wardour St.</p>
+            </div>
+            <div class="f-col">
+                <h4>Social</h4>
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <div class="f-bottom">
+                <span>© 2026 Anarkh Interiors</span>
+                <span>All Rights Reserved</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script>
+        const scroll = new LocomotiveScroll({
+            el: document.querySelector('[data-scroll-container]'),
+            smooth: true,
+            lerp: 0.05
+        });
+
+        // Mouse takibi
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                follower.style.left = (e.clientX - 15) + 'px';
+                follower.style.top = (e.clientY - 15) + 'px';
+            }, 50);
+        });
+
+        // Hamburger Menu Logic
+        function toggleMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const overlay = document.querySelector('.mobile-overlay');
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
