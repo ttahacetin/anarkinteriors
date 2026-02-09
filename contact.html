@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anarkh Interiors | Contact</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- TEMEL AYARLAR --- */
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --accent: #888;
+            --input-bg: #0e0e0e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: currentColor;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 1001;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* --- MOBİL MENÜ --- */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+            position: relative;
+            width: 30px;
+            height: 18px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #fff;
+            position: absolute;
+            transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .hamburger span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger span:nth-child(2) {
+            bottom: 0;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transform: translateY(-100%);
+            transition: 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .mobile-overlay.active {
+            transform: translateY(0);
+        }
+
+        .mobile-overlay a {
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        /* --- CONTACT CONTENT --- */
+        .contact-header {
+            padding: 180px 60px 80px;
+        }
+
+        .contact-header h1 {
+            font-size: clamp(4rem, 12vw, 12rem);
+            text-transform: uppercase;
+            letter-spacing: -6px;
+            line-height: 0.85;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            padding: 0 60px 150px;
+            gap: 100px;
+        }
+
+        .info-section h3 {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 40px;
+        }
+
+        .info-group {
+            margin-bottom: 60px;
+        }
+
+        .info-group p {
+            font-size: 20px;
+            line-height: 1.5;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        .info-group a {
+            color: var(--accent);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .info-group a:hover {
+            color: #fff;
+        }
+
+        /* Form */
+        .form-section input,
+        .form-section textarea {
+            width: 100%;
+            padding: 25px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 30px;
+            transition: border-color 0.4s;
+        }
+
+        .form-section input:focus,
+        .form-section textarea:focus {
+            border-color: #fff;
+        }
+
+        .form-section textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .submit-btn {
+            background: #fff;
+            color: #000;
+            padding: 20px 60px;
+            text-transform: uppercase;
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent);
+        }
+
+        /* --- MODERN CAD FOOTER --- */
+        .modern-footer {
+            position: relative;
+            background: #050505;
+            color: #fff;
+            padding: 100px 60px 40px;
+            overflow: hidden;
+            border-top: 1px solid #222;
+        }
+
+        /* 1. LAYER: Static Grid Base */
+        .cad-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* 2. LAYER: Moving Dashed Lines (Flow) */
+        .cad-flow {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(90deg,
+                    transparent 0,
+                    transparent 49px,
+                    rgba(255, 255, 255, 0.03) 49px,
+                    rgba(255, 255, 255, 0.03) 50px);
+            background-size: 100px 100%;
+            z-index: 0;
+            animation: flowMatrix 20s linear infinite;
+        }
+
+        @keyframes flowMatrix {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: -500px 0;
+            }
+        }
+
+        /* 3. LAYER: Pulsing Intersection Dots */
+        .cad-dots {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 25px 25px;
+            /* Offset to center in grid */
+            animation: pulseDots 4s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes pulseDots {
+            0% {
+                opacity: 0.1;
+            }
+
+            100% {
+                opacity: 0.6;
+            }
+        }
+
+        /* 4. LAYER: Active Scanners (The "Eye-Catching" Part) */
+        .scanner-x {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: scanY 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            z-index: 1;
+        }
+
+        .scanner-y {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(0deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: scanX 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            z-index: 1;
+        }
+
+        @keyframes scanY {
+            0% {
+                top: -10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes scanX {
+            0% {
+                left: -10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                left: 110%;
+                opacity: 0;
+            }
+        }
+
+
+        /* Footer Content Grid */
+        .footer-container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .f-brand h5 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .f-brand p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .f-link-col h4 {
+            font-size: 10px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .f-link-col a {
+            display: block;
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            position: relative;
+            width: fit-content;
+        }
+
+        .f-link-col a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .f-link-col a:hover {
+            color: #fff;
+        }
+
+        .f-link-col a:hover::after {
+            width: 100%;
+        }
+
+        /* Simple Clean Icons */
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .s-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .s-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .s-icon:hover {
+            color: #fff;
+        }
+
+        /* Big Bottom Typography with Blinking Animation */
+        .footer-big-text {
+            position: relative;
+            z-index: 1;
+            font-size: 18vw;
+            line-height: 0.8;
+            font-weight: 800;
+            text-align: center;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: -10px;
+            user-select: none;
+            animation: breatheLight 3s infinite ease-in-out;
+        }
+
+        @keyframes breatheLight {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .f-bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #222;
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 10px;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 3;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 80px;
+            }
+
+            .contact-header,
+            .contact-grid {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .modern-footer {
+                padding: 60px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-big-text {
+                font-size: 22vw;
+                letter-spacing: -4px;
+                margin-top: 40px;
+            }
+
+            .f-bottom-bar {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-overlay" id="mobileMenu">
+        <a href="projects.html" onclick="toggleMenu()">Projects</a>
+        <a href="products.html" onclick="toggleMenu()">Products</a>
+        <a href="about.html" onclick="toggleMenu()">About Us</a>
+        <a href="contact.html" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <nav>
+        <div onclick="window.location.href='index.html'" class="logo">Anarkh Interiors</div>
+        <div class="nav-links">
+            <a href="projects.html">Projects</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div data-scroll-container>
+
+        <header class="contact-header" data-scroll-section>
+            <h1 data-scroll data-scroll-speed="1">Start A<br>Dialogue</h1>
+        </header>
+
+        <section class="contact-grid" data-scroll-section>
+            <div class="info-section">
+                <h3>Contact Details / 04</h3>
+                <div class="info-group">
+                    <p>Istanbul Studio</p>
+                    <a href="#">Tesvikiye Mah. No:44, Sisli</a>
+                </div>
+                <div class="info-group">
+                    <p>Inquiries</p>
+                    <a href="mailto:hello@anarkh.com">hello@anarkh.com</a><br>
+                    <a href="tel:+902120000000">+90 212 000 00 00</a>
+                </div>
+                <div class="info-group">
+                    <p>Social</p>
+                    <a href="#">Instagram</a> / <a href="#">Behance</a> / <a href="#">Pinterest</a>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <form id="contact-form">
+                    <input type="hidden" name="access_key" value="4f7b5708-245f-4e97-be50-86ed25c18991">
+
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                    <input type="text" name="subject" placeholder="Subject">
+                    <textarea name="message" placeholder="Tell us about your project"></textarea>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">Send Inquiry</button>
+                </form>
+
+                <div id="result" style="margin-top: 20px; font-size: 14px; display: none;"></div>
+            </div>
+        </section>
+
+        <footer class="modern-footer" data-scroll-section>
+            <div class="cad-grid"></div>
+            <div class="cad-flow"></div>
+            <div class="cad-dots"></div>
+            <div class="scanner-x"></div>
+            <div class="scanner-y"></div>
+
+            <div class="footer-container">
+                <div class="f-brand">
+                    <h5>Anarkh.</h5>
+                    <p>Mekanın sessizliğini ve boşluğun gücünü tasarlıyoruz. Minimalist estetik, brütalist dokunuşlar.
+                    </p>
+                    <br>
+                    <a href="contact.html"
+                        style="font-size: 11px; text-transform: uppercase; border: 1px solid #fff; padding: 10px 20px; border-radius: 30px; display: inline-block;">Start
+                        A Dialogue</a>
+                </div>
+
+                <div class="f-link-col">
+                    <h4>Explore</h4>
+                    <a href="projects.html">Projects</a>
+                    <a href="products.html">Object Collection</a>
+                    <a href="about.html">Studio & Philosophy</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div class="f-link-col">
+                    <h4>Office</h4>
+                    <p style="color:#ccc; font-size:14px; margin-bottom:10px;">Bebek, No:42<br>Istanbul, TR</p>
+                    <p style="color:#ccc; font-size:14px;">Soho, Wardour St.<br>London, UK</p>
+                </div>
+
+                <div class="f-link-col">
+                    <h4>Follow</h4>
+                    <div class="social-icons">
+                        <a href="#" class="s-icon" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="s-icon" aria-label="Behance">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22 7h-7v-2h7v2zm1.726 10c-.05 2.755-2.281 4.753-5.529 4.753-3.619 0-5.875-2.457-5.875-6.304 0-3.921 2.378-6.425 5.923-6.425 3.321 0 5.378 2.062 5.481 4.904h-9.088c.159 2.502 2.062 3.684 4.095 3.684 1.954 0 3.239-.817 3.585-2.612h1.408zm-9.049-4.832h7.327c-.126-1.859-1.621-3.033-3.703-3.033-2.174 0-3.492 1.341-3.624 3.033zm-10.877 6.326h-3.8v-14h4.156c2.569 0 4.298 1.465 4.298 3.632 0 1.625-.972 2.87-2.399 3.313 1.83.504 2.923 1.986 2.923 3.821 0 2.226-1.751 3.234-5.178 3.234zm-1.808-8.6h1.721c1.47 0 2.385-.646 2.385-2.022 0-1.281-.924-1.879-2.288-1.879h-1.818v3.901zm0 2.106v4.363h2.008c1.554 0 2.529-.691 2.529-2.127 0-1.503-.949-2.236-2.505-2.236h-2.032z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="s-icon" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-big-text" data-scroll data-scroll-speed="1">ANARKH</div>
+
+            <div class="f-bottom-bar">
+                <span>© 2026 Anarkh Interiors</span>
+                <span>Designed for Void</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script>
+        const scroll = new LocomotiveScroll({
+            el: document.querySelector('[data-scroll-container]'),
+            smooth: true,
+            lerp: 0.05
+        });
+
+        function toggleMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const overlay = document.querySelector('.mobile-overlay');
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+
+            if (overlay.classList.contains('active')) {
+                scroll.stop();
+            } else {
+                scroll.start();
+            }
+        }
+        const form = document.getElementById('contact-form');
+        const result = document.getElementById('result');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Sayfanın yenilenmesini engeller
+
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            result.style.display = "block";
+            result.innerHTML = "Sending...";
+            result.style.color = "#888";
+            submitBtn.disabled = true; // Çift tıklamayı engeller
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+                .then(async (response) => {
+                    let json = await response.json();
+                    if (response.status == 200) {
+                        // Başarılı olduğunda yapılacaklar
+                        result.innerHTML = "E-postanız başarıyla gönderildi. Sizinle en kısa sürede iletişime geçeceğiz.";
+                        result.style.color = "#fff"; // Anarkh stiline uygun beyaz yazı
+                        form.reset(); // Formu temizle
+                    } else {
+                        // Hata durumunda yapılacaklar
+                        console.log(response);
+                        result.innerHTML = "Bir hata oluştu, lütfen tekrar deneyin.";
+                        result.style.color = "#ff0000";
+                    }
+                })
+                .catch(error => {
+                    console.log(error);
+                    result.innerHTML = "Bağlantı hatası!";
+                })
+                .then(function () {
+                    submitBtn.disabled = false;
+                    // 5 saniye sonra mesajı gizlemek istersen:
+                    setTimeout(() => {
+                        result.style.display = "none";
+                    }, 5000);
+                });
+        });
+    </script>
+</body>
+
+</html>

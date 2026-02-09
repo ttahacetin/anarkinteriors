@@ -1,179 +1,706 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anarkh Interiors | Architecture</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;800&display=swap" rel="stylesheet">
-    <style>
-        :root { --bg: #000; --text: #fff; --grey: #1a1a1a; --accent: #888; }
-        * { margin: 0; padding: 0; box-sizing: border-box;}
-        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
-        a { cursor: pointer; }
+   
 
-        /* Custom Cursor */
-        
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Regular.ttf') format('truetype');
+            font-weight: 400;
+        }
+
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --grey: #1a1a1a;
+            --accent: #888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Poppins';
+            overflow-x: hidden;
+        }
+
+        a {
+            cursor: pointer;
+            text-decoration: none;
+            color: currentColor;
+        }
 
         /* Navigasyon */
-        nav { 
-            position: fixed; top: 0; width: 100%; padding: 40px 60px; 
-            display: flex; justify-content: space-between; align-items: center; 
-            z-index: 500; mix-blend-mode: difference;
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 500;
+            mix-blend-mode: difference;
         }
-        .logo { font-weight: 800; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; z-index: 501; position: relative; }
-        
-        /* Desktop Menu */
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { text-decoration: none; color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.8; transition: 0.3s; cursor: pointer; }
-        .nav-links a:hover { opacity: 1; text-decoration: underline; }
 
-        /* Hamburger Menu Button (Mobile Only) */
-        .hamburger { display: none; cursor: pointer; z-index: 501; width: 30px; height: 20px; position: relative; }
-        .hamburger span { display: block; width: 100%; height: 2px; background: #fff; position: absolute; transition: 0.4s; }
-        .hamburger span:first-child { top: 0; }
-        .hamburger span:last-child { bottom: 0; }
-        
-        /* Hamburger Active State */
-        .hamburger.active span:first-child { transform: rotate(45deg); top: 9px; }
-        .hamburger.active span:last-child { transform: rotate(-45deg); bottom: 9px; }
-
-        /* Mobile Fullscreen Menu */
-        .mobile-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-            background: #0a0a0a; z-index: 400;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            opacity: 0; pointer-events: none; transition: 0.5s ease;
-        }
-        .mobile-overlay.active { opacity: 1; pointer-events: all; }
-        .mobile-overlay a {
-            font-size: 8vw; color: #fff; text-decoration: none; text-transform: uppercase;
-            font-weight: 800; letter-spacing: -2px; margin: 10px 0;
-            transform: translateY(50px); opacity: 0; transition: 0.5s;
-        }
-        .mobile-overlay.active a { transform: translateY(0); opacity: 1; }
-        
-        /* Gecikmeli giriş efekti */
-        .mobile-overlay.active a:nth-child(1) { transition-delay: 0.1s; }
-        .mobile-overlay.active a:nth-child(2) { transition-delay: 0.2s; }
-        .mobile-overlay.active a:nth-child(3) { transition-delay: 0.3s; }
-        .mobile-overlay.active a:nth-child(4) { transition-delay: 0.4s; }
-
-
-        /* HERO SECTION */
-        section { min-height: 100vh; position: relative; padding: 100px 60px; display: flex; flex-direction: column; justify-content: center; }
-        .hero-container { text-align: center; position: relative; z-index: 10; margin-bottom: 100px; }
-        
-        .hero-title { 
-            font-size: 15vw; 
-            line-height: 0.75; 
-            text-transform: uppercase; 
-            letter-spacing: -0.04em; 
-            margin: 0; 
-            color: #fff; 
+        .logo {
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 501;
             position: relative;
         }
 
-        .anarkh-text { z-index: 2; position: relative; }
-        .interiors-text { 
-            z-index: 1; 
-            margin-top: -5vw; 
+        /* Desktop Menu */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Hamburger Menu Button (Mobile Only) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 501;
+            width: 30px;
+            height: 20px;
+            position: relative;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #fff;
+            position: absolute;
+            transition: 0.4s;
+        }
+
+        .hamburger span:first-child {
+            top: 0;
+        }
+
+        .hamburger span:last-child {
+            bottom: 0;
+        }
+
+        /* Hamburger Active State */
+        .hamburger.active span:first-child {
+            transform: rotate(45deg);
+            top: 9px;
+        }
+
+        .hamburger.active span:last-child {
+            transform: rotate(-45deg);
+            bottom: 9px;
+        }
+
+        /* Mobile Fullscreen Menu */
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #0a0a0a;
+            z-index: 400;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.5s ease;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-overlay a {
+            font-size: 8vw;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin: 10px 0;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .mobile-overlay.active a {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Gecikmeli giriş efekti */
+        .mobile-overlay.active a:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .mobile-overlay.active a:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .mobile-overlay.active a:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .mobile-overlay.active a:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+
+
+        /* HERO SECTION */
+        section {
+            min-height: 100vh;
+            position: relative;
+            padding: 100px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 100px;
+        }
+
+        .hero-title {
+            font-size: 15vw;
+            line-height: 0.75;
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+            margin: 0;
+            color: #fff;
+            position: relative;
+        }
+
+        .anarkh-text {
+            z-index: 2;
+            position: relative;
+        }
+
+        .interiors-text {
+            z-index: 1;
+            margin-top: -5vw;
             position: relative;
             opacity: 0.9;
         }
 
-        .sub-hero { text-align: center; font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: var(--accent); margin-top: 50px; }
+        .sub-hero {
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-top: 50px;
+        }
 
         /* PROJECTS GRID */
-        .projects-section { padding-top: 0; }
-        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; width: 100%; }
-        .project-card { 
-            position: relative; height: 75vh; width: 100%; background: #111; overflow: hidden; 
+        .projects-section {
+            padding-top: 0;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            width: 100%;
+        }
+
+        .project-card {
+            position: relative;
+            height: 75vh;
+            width: 100%;
+            background: #111;
+            overflow: hidden;
             transition: transform 0.5s ease;
         }
-        .project-card img { 
-            width: 100%; height: 100%; object-fit: cover; 
-            opacity: 0.6; transition: 1s cubic-bezier(0.165, 0.84, 0.44, 1); 
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            transition: 1s cubic-bezier(0.165, 0.84, 0.44, 1);
             filter: grayscale(100%);
         }
-        .project-card:hover img { opacity: 1; transform: scale(1.1); filter: grayscale(0%); }
-        .project-info { 
-            position: absolute; bottom: 30px; left: 30px; 
-            color: #fff; z-index: 2; mix-blend-mode: difference;
+
+        .project-card:hover img {
+            opacity: 1;
+            transform: scale(1.1);
+            filter: grayscale(0%);
         }
-        .p-name { font-size: 24px; text-transform: uppercase; font-weight: 300; letter-spacing: -1px; }
-        .p-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: block; }
+
+        .project-info {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: #fff;
+            z-index: 2;
+            mix-blend-mode: difference;
+        }
+
+        .p-name {
+            font-size: 24px;
+            text-transform: uppercase;
+            font-weight: 300;
+            letter-spacing: -1px;
+        }
+
+        .p-cat {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
 
         /* MARQUEE */
-        .marquee-container { background: #fff; color: #000; padding: 80px 0; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
-        .marquee-text { 
-            font-size: 9vw; font-weight: 800; text-transform: uppercase; letter-spacing: -4px; 
-            display: inline-block; animation: marquee 25s linear infinite; line-height: 1;
+        .marquee-container {
+            background: #fff;
+            color: #000;
+            padding: 80px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
         }
-        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-        /* LET'S TALK */
-        .white-section { background: #f5f5f5; color: #000; text-align: center; padding: 150px 60px; display: flex; flex-direction: column; align-items: center; }
-        .white-section h3 { font-size: 10vw; text-transform: uppercase; letter-spacing: -6px; line-height: 0.9; margin-bottom: 20px; }
-        .contact-btn { font-size: 18px; color: #000; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; border-bottom: 2px solid #000; padding-bottom: 5px; margin-top: 30px; font-weight: 600; cursor: pointer; }
-
-        /* FOOTER */
-        footer { 
-            background: #080808; color: #fff; padding: 100px 60px 40px; 
-            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; border-top: 1px solid #222; 
+        .marquee-text {
+            font-size: 9vw;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -4px;
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+            line-height: 1;
         }
-        .f-col h4 { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; }
-        .f-col a, .f-col p { display: block; color: #ccc; font-size: 14px; text-decoration: none; margin-bottom: 12px; line-height: 1.5; transition: 0.3s; cursor: pointer; }
-        .f-col a:hover { color: #fff; }
-        .f-bottom { grid-column: 1/-1; border-top: 1px solid #222; margin-top: 60px; padding-top: 30px; display: flex; justify-content: space-between; font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 2px; }
 
-        /* --- MOBILE RESPONSIVE (Seksi Kısım) --- */
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* LET'S TALK SECTION */
+        .white-section {
+            background: #f5f5f5;
+            color: #000;
+            text-align: center;
+            padding: 150px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .white-section h3 {
+            font-size: 10vw;
+            text-transform: uppercase;
+            letter-spacing: -6px;
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-btn {
+            font-size: 18px;
+            color: #000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-top: 30px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* --- ULTRA DETAILED FOOTER ANIMATION --- */
+        .modern-footer {
+            position: relative;
+            background: #050505;
+            color: #fff;
+            padding: 100px 60px 40px;
+            overflow: hidden;
+            border-top: 1px solid #222;
+        }
+
+        /* 1. LAYER: Static Grid Base */
+        .cad-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* 2. LAYER: Moving Dashed Lines (Flow) */
+        .cad-flow {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(90deg,
+                    transparent 0,
+                    transparent 49px,
+                    rgba(255, 255, 255, 0.03) 49px,
+                    rgba(255, 255, 255, 0.03) 50px);
+            background-size: 100px 100%;
+            z-index: 0;
+            animation: flowMatrix 20s linear infinite;
+        }
+
+        @keyframes flowMatrix {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: -500px 0;
+            }
+        }
+
+        /* 3. LAYER: Pulsing Intersection Dots */
+        .cad-dots {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 25px 25px;
+            /* Offset to center in grid */
+            animation: pulseDots 4s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes pulseDots {
+            0% {
+                opacity: 0.1;
+            }
+
+            100% {
+                opacity: 0.6;
+            }
+        }
+
+        /* 4. LAYER: Active Scanners (The "Eye-Catching" Part) */
+        .scanner-x {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: scanY 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            z-index: 1;
+        }
+
+        .scanner-y {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(0deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: scanX 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            z-index: 1;
+        }
+
+        @keyframes scanY {
+            0% {
+                top: -10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes scanX {
+            0% {
+                left: -10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                left: 110%;
+                opacity: 0;
+            }
+        }
+
+
+        /* Footer Content Grid */
+        .footer-container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .f-brand h5 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .f-brand p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .f-link-col h4 {
+            font-size: 10px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .f-link-col a {
+            display: block;
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            position: relative;
+            width: fit-content;
+        }
+
+        .f-link-col a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .f-link-col a:hover {
+            color: #fff;
+        }
+
+        .f-link-col a:hover::after {
+            width: 100%;
+        }
+
+        /* Simple Clean Icons */
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .s-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .s-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .s-icon:hover {
+            color: #fff;
+        }
+
+        /* Big Bottom Typography with Blinking Animation */
+        .footer-big-text {
+            position: relative;
+            z-index: 1;
+            font-size: 18vw;
+            line-height: 0.8;
+            font-weight: 800;
+            text-align: center;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: -10px;
+            user-select: none;
+            animation: breatheLight 3s infinite ease-in-out;
+        }
+
+        @keyframes breatheLight {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .f-bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #222;
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 10px;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
-            nav { padding: 30px; }
-            .nav-links { display: none; } /* Masaüstü menüyü gizle */
-            .hamburger { display: block; } /* Mobilde ikonu göster */
-            
-            /* Yazı boyutları ve yerleşimler */
-            .hero-title { font-size: 19vw; }
-            .interiors-text { margin-top: -3vw; } /* Mobilde daha az overlap */
-            
-            section { padding: 80px 20px; }
-            
-            .project-grid { grid-template-columns: 1fr; gap: 40px; }
-            .project-card { height: 50vh; margin-top: 0 !important; } /* Asimetriyi mobilde kaldır */
-            
-            .white-section { padding: 100px 20px; }
-            .white-section h3 { font-size: 15vw; }
-            
-            footer { grid-template-columns: 1fr; gap: 40px; text-align: left; }
-            .f-bottom { flex-direction: column; gap: 10px; align-items: flex-start; }
+            nav {
+                padding: 30px;
+            }
 
-            /* Mobilde custom cursor kafa karıştırır, kapatalım */
-            #cursor, #cursor-follower { display: none; }
-            * { cursor: auto; }
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 19vw;
+            }
+
+            .interiors-text {
+                margin-top: -3vw;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .project-card {
+                height: 50vh;
+                margin-top: 0 !important;
+            }
+
+            .white-section {
+                padding: 100px 20px;
+            }
+
+            .white-section h3 {
+                font-size: 15vw;
+            }
+
+            /* Footer Mobile */
+            .modern-footer {
+                padding: 60px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-big-text {
+                font-size: 22vw;
+                letter-spacing: -4px;
+                margin-top: 40px;
+            }
+
+            .f-bottom-bar {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
         }
     </style>
 </head>
-<body>
 
-    <div id="cursor"></div>
-    <div id="cursor-follower"></div>
+<body>
 
     <div class="mobile-overlay" id="mobileMenu">
         <a href="projects.html" onclick="toggleMenu()">Projects</a>
         <a href="products.html" onclick="toggleMenu()">Products</a>
-        <a href="#about" onclick="toggleMenu()">Studio</a>
-        <a href="#contact" onclick="toggleMenu()">Contact</a>
+        <a href="about.html" onclick="toggleMenu()">Studio</a>
+        <a href="contact.html" onclick="toggleMenu()">Contact</a>
     </div>
 
     <nav>
-        <div onclick="window.location.href='index.html'" style="cursor: pointer;" class="logo">Anarkh Interiors</div></a>
-        
+        <div onclick="window.location.href='index.html'" style="cursor: pointer;" class="logo">Anarkh Interiors</div>
+
         <div class="nav-links">
-            <a href="#projects">Projects</a>
+            <a href="projects.html">Projects</a>
             <a href="products.html">Products</a>
-            <a href="#about">About Us</a>
-            <a href="#contact">Contact</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
         </div>
 
         <div class="hamburger" onclick="toggleMenu()">
@@ -183,7 +710,7 @@
     </nav>
 
     <div data-scroll-container>
-        
+
         <section data-scroll-section>
             <div class="hero-container">
                 <h1 class="hero-title anarkh-text" data-scroll data-scroll-speed="2">ANARKH</h1>
@@ -194,32 +721,37 @@
 
         <section class="projects-section" id="projects" data-scroll-section>
             <div style="margin-bottom: 60px; text-align: center;">
-                <span style="font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: #888;">Selected Works 2024—26</span>
+                <span style="font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: #888;">Selected
+                    Works 2024—26</span>
             </div>
             <div class="project-grid">
                 <div class="project-card" data-scroll data-scroll-speed="1">
-                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2700&auto=format&fit=crop" alt="Villa">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2700&auto=format&fit=crop"
+                        alt="Villa">
                     <div class="project-info">
                         <span class="p-cat">Residential</span>
                         <div class="p-name">Stone House</div>
                     </div>
                 </div>
                 <div class="project-card" data-scroll data-scroll-speed="2" style="margin-top: 100px;">
-                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2700&auto=format&fit=crop" alt="Loft">
+                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2700&auto=format&fit=crop"
+                        alt="Loft">
                     <div class="project-info">
                         <span class="p-cat">Interior</span>
                         <div class="p-name">Dark Loft</div>
                     </div>
                 </div>
                 <div class="project-card" data-scroll data-scroll-speed="1">
-                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2700&auto=format&fit=crop" alt="Office">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2700&auto=format&fit=crop"
+                        alt="Office">
                     <div class="project-info">
                         <span class="p-cat">Commercial</span>
                         <div class="p-name">Anarkh HQ</div>
                     </div>
                 </div>
                 <div class="project-card" data-scroll data-scroll-speed="2" style="margin-top: 100px;">
-                    <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?q=80&w=2700&auto=format&fit=crop" alt="Hotel">
+                    <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?q=80&w=2700&auto=format&fit=crop"
+                        alt="Hotel">
                     <div class="project-info">
                         <span class="p-cat">Hospitality</span>
                         <div class="p-name">The Silence Hotel</div>
@@ -230,13 +762,16 @@
 
         <div class="marquee-container" data-scroll-section>
             <div class="marquee-text">
-                ANARKH INTERIORS — DESIGN FOR SILENCE — ESTHETIC & VOID — ANARKH INTERIORS — DESIGN FOR SILENCE — ESTHETIC & VOID — 
+                ANARKH INTERIORS — DESIGN FOR SILENCE — ESTHETIC & VOID — ANARKH INTERIORS — DESIGN FOR SILENCE —
+                ESTHETIC & VOID —
             </div>
         </div>
 
         <section class="white-section" id="contact" data-scroll-section>
             <div data-scroll data-scroll-speed="1">
-                <span style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; display: block;">Start a Project</span>
+                <span
+                    style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; display: block;">Start
+                    a Project</span>
                 <h3>Let's Talk</h3>
                 <p style="max-width: 500px; margin: 0 auto; line-height: 1.6; opacity: 0.7;">
                     Sıradan olana meydan okuyun. Anarkh ile mekanınızın potansiyelini keşfedin.
@@ -245,31 +780,68 @@
             </div>
         </section>
 
-        <footer data-scroll-section>
-            <div class="f-col">
-                <div class="logo" style="margin-bottom: 20px;">Anarkh</div>
-                <p style="opacity: 0.6;">Minimalizmin en keskin hali.</p>
+        <footer class="modern-footer" data-scroll-section>
+            <div class="cad-grid"></div>
+            <div class="cad-flow"></div>
+            <div class="cad-dots"></div>
+            <div class="scanner-x"></div>
+            <div class="scanner-y"></div>
+
+            <div class="footer-container">
+                <div class="f-brand">
+                    <h5>Anarkh.</h5>
+                    <p>Mekanın sessizliğini ve boşluğun gücünü tasarlıyoruz. Minimalist estetik, brütalist dokunuşlar.
+                    </p>
+                    <br>
+                    <a href="contact.html"
+                        style="font-size: 11px; text-transform: uppercase; border: 1px solid #fff; padding: 10px 20px; border-radius: 30px; display: inline-block;">Start
+                        A Dialogue</a>
+                </div>
+
+                <div class="f-link-col">
+                    <h4>Explore</h4>
+                    <a href="projects.html">Projects</a>
+                    <a href="products.html">Object Collection</a>
+                    <a href="about.html">Studio & Philosophy</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div class="f-link-col">
+                    <h4>Office</h4>
+                    <p style="color:#ccc; font-size:14px; margin-bottom:10px;">Bebek, No:42<br>Istanbul, TR</p>
+                    <p style="color:#ccc; font-size:14px;">Soho, Wardour St.<br>London, UK</p>
+                </div>
+
+                <div class="f-link-col">
+                    <h4>Follow</h4>
+                    <div class="social-icons">
+                        <a href="#" class="s-icon" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="s-icon" aria-label="Behance">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22 7h-7v-2h7v2zm1.726 10c-.05 2.755-2.281 4.753-5.529 4.753-3.619 0-5.875-2.457-5.875-6.304 0-3.921 2.378-6.425 5.923-6.425 3.321 0 5.378 2.062 5.481 4.904h-9.088c.159 2.502 2.062 3.684 4.095 3.684 1.954 0 3.239-.817 3.585-2.612h1.408zm-9.049-4.832h7.327c-.126-1.859-1.621-3.033-3.703-3.033-2.174 0-3.492 1.341-3.624 3.033zm-10.877 6.326h-3.8v-14h4.156c2.569 0 4.298 1.465 4.298 3.632 0 1.625-.972 2.87-2.399 3.313 1.83.504 2.923 1.986 2.923 3.821 0 2.226-1.751 3.234-5.178 3.234zm-1.808-8.6h1.721c1.47 0 2.385-.646 2.385-2.022 0-1.281-.924-1.879-2.288-1.879h-1.818v3.901zm0 2.106v4.363h2.008c1.554 0 2.529-.691 2.529-2.127 0-1.503-.949-2.236-2.505-2.236h-2.032z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="s-icon" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class="f-col">
-                <h4>Sitemap</h4>
-                <a href="#projects">Projeler</a>
-                <a href="#products">Ürünler</a>
-                <a href="#about">Stüdyo</a>
-            </div>
-            <div class="f-col">
-                <h4>Location</h4>
-                <p>Istanbul, TR<br>Bebek, No: 42</p>
-                <p>London, UK<br>Soho, Wardour St.</p>
-            </div>
-            <div class="f-col">
-                <h4>Social</h4>
-                <a href="#">Instagram</a>
-                <a href="#">Pinterest</a>
-                <a href="#">LinkedIn</a>
-            </div>
-            <div class="f-bottom">
+
+            <div class="footer-big-text" data-scroll data-scroll-speed="1">ANARKH</div>
+
+            <div class="f-bottom-bar">
                 <span>© 2026 Anarkh Interiors</span>
-                <span>All Rights Reserved</span>
+                <span>Designed for Void</span>
             </div>
         </footer>
 
@@ -283,18 +855,6 @@
             lerp: 0.05
         });
 
-        // Mouse takibi
-        const cursor = document.getElementById('cursor');
-        const follower = document.getElementById('cursor-follower');
-        document.addEventListener('mousemove', e => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-            setTimeout(() => {
-                follower.style.left = (e.clientX - 15) + 'px';
-                follower.style.top = (e.clientY - 15) + 'px';
-            }, 50);
-        });
-
         // Hamburger Menu Logic
         function toggleMenu() {
             const hamburger = document.querySelector('.hamburger');
@@ -304,4 +864,5 @@
         }
     </script>
 </body>
+
 </html>

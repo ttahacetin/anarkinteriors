@@ -4,166 +4,478 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anarkh Interiors | Selected Works</title>
+    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     
     <style>
-        :root { --bg: #000; --text: #fff; --accent: #888; }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* --- TEMEL AYARLAR --- */
+        :root { --bg: #000; --text: #fff; --accent: #888; --card-w: 600px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
         body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        a { text-decoration: none; color: currentColor; }
 
-        /* Navigation (Aynı Standart) */
+        /* --- NAVIGATION --- */
         nav { 
             position: fixed; top: 0; width: 100%; padding: 40px 60px; 
             display: flex; justify-content: space-between; align-items: center; 
-            z-index: 500; mix-blend-mode: difference;
+            z-index: 1000; mix-blend-mode: difference;
         }
-        .logo { font-weight: 800; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; }
+        .logo { font-weight: 800; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; z-index: 1001; cursor: pointer; }
         .nav-links { display: flex; gap: 30px; }
-        .nav-links a { text-decoration: none; color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.8; }
+        .nav-links a { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.6; transition: 0.3s; }
+        .nav-links a:hover { opacity: 1; text-decoration: underline; }
 
-        /* Hamburger (Mobile) */
-        .hamburger { display: none; cursor: pointer; z-index: 501; width: 30px; height: 20px; position: relative; }
-        .hamburger span { display: block; width: 100%; height: 2px; background: #fff; position: absolute; transition: 0.4s; }
-        .hamburger span:first-child { top: 0; }
-        .hamburger span:last-child { bottom: 0; }
-        @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: block; } }
+        /* --- MOBİL MENÜ --- */
+        .hamburger { 
+            display: none; cursor: pointer; z-index: 1001; position: relative; 
+            width: 30px; height: 18px; 
+        }
+        .hamburger span { 
+            display: block; width: 100%; height: 2px; background: #fff; 
+            position: absolute; transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1); 
+        }
+        .hamburger span:nth-child(1) { top: 0; }
+        .hamburger span:nth-child(2) { bottom: 0; }
+        .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { transform: translateY(-8px) rotate(-45deg); }
 
-        /* Project Header */
-        .project-header { height: 70vh; display: flex; align-items: flex-end; padding: 60px; }
-        .project-header h1 { font-size: clamp(4rem, 12vw, 15rem); line-height: 0.8; text-transform: uppercase; letter-spacing: -6px; }
+        .mobile-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: 30px; transform: translateY(-100%); 
+            transition: 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .mobile-overlay.active { transform: translateY(0); }
+        .mobile-overlay a { font-size: 32px; font-weight: 800; text-transform: uppercase; letter-spacing: -1px; }
 
-        /* Horizontal Scroll Section */
-        .horizontal-section {
-            position: relative;
-            width: 100%;
-            background: #000;
+        /* --- HEADER --- */
+        .page-header { padding: 180px 60px 60px; }
+        .page-header h1 { font-size: clamp(3.5rem, 11vw, 11rem); text-transform: uppercase; letter-spacing: -6px; line-height: 0.85; }
+
+        /* --- SLIDER YAPISI --- */
+        .slider-section { margin-bottom: 120px; overflow: hidden; position: relative; }
+        .row-label { padding-left: 60px; margin-bottom: 20px; font-size: 10px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+
+        .slider-wrapper { position: relative; width: 100%; padding: 0 60px; }
+        .slider-track {
+            display: flex; gap: 40px;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: transform;
         }
 
-        .horizontal-container {
-            display: flex;
-            height: 100vh;
-            width: 400vw; /* Proje sayısına göre artar */
-            align-items: center;
-            padding-left: 10vw;
+        .project-card { flex: 0 0 var(--card-w); height: 450px; position: relative; overflow: hidden; background: #111; border: 1px solid #1a1a1a; }
+        .project-card img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(1) brightness(0.6);
+            transition: 1.2s cubic-bezier(0.19, 1, 0.22, 1);
         }
+        .project-card:hover img { filter: grayscale(0) brightness(1); transform: scale(1.05); }
 
-        .project-slide {
-            width: 80vw;
-            height: 70vh;
-            margin-right: 10vw;
+        .project-info { position: absolute; bottom: 30px; left: 30px; pointer-events: none; z-index: 2; }
+        .project-info span { display: block; text-transform: uppercase; }
+        .p-cat { font-size: 9px; letter-spacing: 2px; color: var(--accent); margin-bottom: 5px; }
+        .p-name { font-size: 20px; font-weight: 300; }
+
+        .slider-nav { display: flex; gap: 15px; padding-left: 60px; margin-top: 30px; }
+        .arrow-btn {
+            width: 60px; height: 60px; border: 1px solid #222;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.3s; color: #fff; background: transparent;
+        }
+        .arrow-btn:hover { background: #fff; color: #000; border-color: #fff; }
+
+       .modern-footer {
             position: relative;
+            background: #050505;
+            color: #fff;
+            padding: 100px 60px 40px;
             overflow: hidden;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
+            border-top: 1px solid #222;
         }
 
-        .project-slide img {
+        /* 1. LAYER: Static Grid Base */
+        .cad-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* 2. LAYER: Moving Dashed Lines (Flow) */
+        .cad-flow {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(90deg,
+                    transparent 0,
+                    transparent 49px,
+                    rgba(255, 255, 255, 0.03) 49px,
+                    rgba(255, 255, 255, 0.03) 50px);
+            background-size: 100px 100%;
+            z-index: 0;
+            animation: flowMatrix 20s linear infinite;
+        }
+
+        @keyframes flowMatrix {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: -500px 0;
+            }
+        }
+
+        /* 3. LAYER: Pulsing Intersection Dots */
+        .cad-dots {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 25px 25px;
+            /* Offset to center in grid */
+            animation: pulseDots 4s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes pulseDots {
+            0% {
+                opacity: 0.1;
+            }
+
+            100% {
+                opacity: 0.6;
+            }
+        }
+
+        /* 4. LAYER: Active Scanners (The "Eye-Catching" Part) */
+        .scanner-x {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: scanY 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            z-index: 1;
+        }
+
+        .scanner-y {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
             height: 100%;
-            object-fit: cover;
-            filter: grayscale(1);
-            transition: 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+            background: linear-gradient(0deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: scanX 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            z-index: 1;
         }
 
-        .project-slide:hover img {
-            filter: grayscale(0);
-            transform: scale(1.05);
+        @keyframes scanY {
+            0% {
+                top: -10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
         }
 
-        .project-slide-info {
-            margin-top: 20px;
+        @keyframes scanX {
+            0% {
+                left: -10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                left: 110%;
+                opacity: 0;
+            }
+        }
+
+
+        /* Footer Content Grid */
+        .footer-container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .f-brand h5 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .f-brand p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .f-link-col h4 {
+            font-size: 10px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .f-link-col a {
+            display: block;
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            position: relative;
+            width: fit-content;
+        }
+
+        .f-link-col a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .f-link-col a:hover {
+            color: #fff;
+        }
+
+        .f-link-col a:hover::after {
+            width: 100%;
+        }
+
+        /* Simple Clean Icons */
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .s-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .s-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .s-icon:hover {
+            color: #fff;
+        }
+
+        /* Big Bottom Typography with Blinking Animation */
+        .footer-big-text {
+            position: relative;
+            z-index: 1;
+            font-size: 18vw;
+            line-height: 0.8;
+            font-weight: 800;
+            text-align: center;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: -10px;
+            user-select: none;
+            animation: breatheLight 3s infinite ease-in-out;
+        }
+
+        @keyframes breatheLight {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .f-bottom-bar {
             display: flex;
             justify-content: space-between;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 11px;
-        }
-
-        /* Numbering */
-        .slide-num {
-            position: absolute;
-            top: 20px;
-            left: 20px;
+            border-top: 1px solid #222;
+            padding-top: 20px;
+            margin-top: 20px;
             font-size: 10px;
-            z-index: 10;
-            background: #000;
-            padding: 5px 10px;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 3;
         }
 
-        /* Footer Overlay */
-        footer { padding: 100px 60px 40px; border-top: 1px solid #1a1a1a; text-align: center; }
-        .footer-logo { font-size: 4vw; font-weight: 800; letter-spacing: -2px; margin-bottom: 20px; opacity: 0.2; }
-
+        @media (max-width: 992px) {
+            :root { --card-w: 85vw; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .page-header, .slider-wrapper, .slider-nav, .row-label { padding-left: 20px; padding-right: 20px; }
+            .project-card { height: 350px; }
+            .footer-container { grid-template-columns: 1fr; }
+            .footer-big-text { font-size: 22vw; letter-spacing: -4px; }
+        }
     </style>
 </head>
 <body>
 
+    <div class="mobile-overlay" id="mobileMenu">
+        <a href="projects.html" onclick="toggleMenu()">Projects</a>
+        <a href="products.html" onclick="toggleMenu()">Products</a>
+        <a href="about.html" onclick="toggleMenu()">About Us</a>
+        <a href="contact.html" onclick="toggleMenu()">Contact</a>
+    </div>
+
     <nav>
-        <div class="logo">Anarkh Interiors</div>
+        <div onclick="window.location.href='index.html'" class="logo">Anarkh Interiors</div>
         <div class="nav-links">
-            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
             <a href="products.html">Products</a>
-            <a href="projects.html" style="text-decoration: underline;">Projects</a>
-            <a href="#about">About</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
         </div>
-        <div class="hamburger"><span></span><span></span></div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+        </div>
     </nav>
 
     <div data-scroll-container>
         
-        <section class="project-header" data-scroll-section>
+        <header class="page-header" data-scroll-section>
             <h1 data-scroll data-scroll-speed="1">Selected<br>Works</h1>
-        </section>
+        </header>
 
-        <section class="horizontal-section" data-scroll-section>
-            <div class="horizontal-container" data-scroll data-scroll-direction="horizontal" data-scroll-speed="1" data-scroll-target=".horizontal-section">
-                
-                <div class="project-slide">
-                    <span class="slide-num">01 / 04</span>
-                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80" alt="Work 01">
-                    <div class="project-slide-info">
-                        <span>Concrete Pavilion</span>
-                        <span>Berlin, DE</span>
+        <section class="slider-section" data-scroll-section>
+            <div class="row-label">01 / Residential</div>
+            <div class="slider-wrapper">
+                <div class="slider-track" id="track1">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200" alt="Work">
+                        <div class="project-info">
+                            <span class="p-cat">Villa — Berlin</span>
+                            <span class="p-name">Concrete Pavilion</span>
+                        </div>
                     </div>
-                </div>
-
-                <div class="project-slide">
-                    <span class="slide-num">02 / 04</span>
-                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80" alt="Work 02">
-                    <div class="project-slide-info">
-                        <span>The Glass House</span>
-                        <span>London, UK</span>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200" alt="Work">
+                        <div class="project-info">
+                            <span class="p-cat">Loft — London</span>
+                            <span class="p-name">The Glass House</span>
+                        </div>
                     </div>
-                </div>
-
-                <div class="project-slide">
-                    <span class="slide-num">03 / 04</span>
-                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1600&q=80" alt="Work 03">
-                    <div class="project-slide-info">
-                        <span>Dark Minimal Loft</span>
-                        <span>Istanbul, TR</span>
                     </div>
-                </div>
-
-                <div class="project-slide">
-                    <span class="slide-num">04 / 04</span>
-                    <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1600&q=80" alt="Work 04">
-                    <div class="project-slide-info">
-                        <span>Brutalist Studio</span>
-                        <span>Paris, FR</span>
-                    </div>
-                </div>
-
+            </div>
+            <div class="slider-nav">
+                <div class="arrow-btn" onclick="moveSlider('track1', -1)">←</div>
+                <div class="arrow-btn" onclick="moveSlider('track1', 1)">→</div>
             </div>
         </section>
 
-        <section style="height: 50vh;" data-scroll-section></section>
+         <footer class="modern-footer" data-scroll-section>
+            <div class="cad-grid"></div>
+            <div class="cad-flow"></div>
+            <div class="cad-dots"></div>
+            <div class="scanner-x"></div>
+            <div class="scanner-y"></div>
 
-        <footer data-scroll-section>
-            <div class="footer-logo">ANARKH INTERIORS</div>
-            <p style="font-size: 10px; color: var(--accent); letter-spacing: 2px;">SHAPING THE VOID — 2026</p>
+            <div class="footer-container">
+                <div class="f-brand">
+                    <h5>Anarkh.</h5>
+                    <p>Mekanın sessizliğini ve boşluğun gücünü tasarlıyoruz. Minimalist estetik, brütalist dokunuşlar.
+                    </p>
+                    <br>
+                    <a href="contact.html"
+                        style="font-size: 11px; text-transform: uppercase; border: 1px solid #fff; padding: 10px 20px; border-radius: 30px; display: inline-block;">Start
+                        A Dialogue</a>
+                </div>
+
+                <div class="f-link-col">
+                    <h4>Explore</h4>
+                    <a href="projects.html">Projects</a>
+                    <a href="products.html">Object Collection</a>
+                    <a href="about.html">Studio & Philosophy</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+                <div class="f-link-col">
+                    <h4>Office</h4>
+                    <p style="color:#ccc; font-size:14px; margin-bottom:10px;">Bebek, No:42<br>Istanbul, TR</p>
+                    <p style="color:#ccc; font-size:14px;">Soho, Wardour St.<br>London, UK</p>
+                </div>
+
+                <div class="f-link-col">
+                    <h4>Follow</h4>
+                    <div class="social-icons">
+                        <a href="#" class="s-icon" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="s-icon" aria-label="Behance">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22 7h-7v-2h7v2zm1.726 10c-.05 2.755-2.281 4.753-5.529 4.753-3.619 0-5.875-2.457-5.875-6.304 0-3.921 2.378-6.425 5.923-6.425 3.321 0 5.378 2.062 5.481 4.904h-9.088c.159 2.502 2.062 3.684 4.095 3.684 1.954 0 3.239-.817 3.585-2.612h1.408zm-9.049-4.832h7.327c-.126-1.859-1.621-3.033-3.703-3.033-2.174 0-3.492 1.341-3.624 3.033zm-10.877 6.326h-3.8v-14h4.156c2.569 0 4.298 1.465 4.298 3.632 0 1.625-.972 2.87-2.399 3.313 1.83.504 2.923 1.986 2.923 3.821 0 2.226-1.751 3.234-5.178 3.234zm-1.808-8.6h1.721c1.47 0 2.385-.646 2.385-2.022 0-1.281-.924-1.879-2.288-1.879h-1.818v3.901zm0 2.106v4.363h2.008c1.554 0 2.529-.691 2.529-2.127 0-1.503-.949-2.236-2.505-2.236h-2.032z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="s-icon" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-big-text" data-scroll data-scroll-speed="1">ANARKH</div>
+
+            <div class="f-bottom-bar">
+                <span>© 2026 Anarkh Interiors</span>
+                <span>Designed for Void</span>
+            </div>
         </footer>
 
     </div>
@@ -173,11 +485,42 @@
         const scroll = new LocomotiveScroll({
             el: document.querySelector('[data-scroll-container]'),
             smooth: true,
-            lerp: 0.05,
-            direction: 'vertical',
-            // Yatay kaydırma için LocomotiveScroll kütüphanesinin gücünü kullanıyoruz
-            gestureDirection: 'both'
+            lerp: 0.05
         });
+
+        function toggleMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const overlay = document.querySelector('.mobile-overlay');
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+
+            if(overlay.classList.contains('active')) {
+                scroll.stop();
+            } else {
+                scroll.start();
+            }
+        }
+
+        const sliderStates = {
+            track1: { current: 0, max: 2 }, // Kart sayısına göre max değerini güncelleyin
+            track2: { current: 0, max: 2 }
+        };
+
+        function moveSlider(id, direction) {
+            const track = document.getElementById(id);
+            const state = sliderStates[id];
+            
+            state.current += direction;
+
+            if (state.current < 0) state.current = 0;
+            if (state.current > state.max) state.current = state.max;
+
+            const cardWidth = track.querySelector('.project-card').offsetWidth;
+            const gap = 40;
+            const moveAmount = state.current * (cardWidth + gap);
+
+            track.style.transform = `translateX(-${moveAmount}px)`;
+        }
     </script>
 </body>
 </html>
